@@ -651,6 +651,119 @@
             box-shadow: 0 10px 20px rgba(0,0,0,0.1);
         }
 
+        /* Carousel Styling */
+        .carousel-section {
+            padding: 6rem 0;
+            background: var(--bg-secondary);
+            overflow: hidden;
+        }
+
+        .carousel-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            height: 300px;
+            position: relative;
+        }
+
+        .carousel-container {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            flex: 1;
+            padding-right: 1rem;
+            cursor: grab;
+            user-select: none;
+            scrollbar-width: none;
+        }
+
+        .carousel-container:active {
+            cursor: grabbing;
+        }
+
+        .carousel-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .carousel-item {
+            min-width: 300px;
+            height: 300px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            transition: all 0.3s;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .carousel-item:hover {
+            box-shadow: 0 15px 50px rgba(0,0,0,0.12);
+            transform: translateY(-10px);
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        .carousel-nav-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--text-primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            flex-shrink: 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .carousel-nav-btn:hover {
+            background: var(--accent);
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(110, 193, 119, 0.3);
+        }
+
+        .carousel-nav-btn:active {
+            transform: scale(0.95);
+        }
+
+        .carousel-nav-btn.prev {
+            order: -1;
+        }
+
+        .carousel-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--border);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .carousel-dot.active {
+            background: var(--accent);
+            transform: scale(1.3);
+        }
+
         /* Section Styling */
         section {
             padding: 6rem 4rem;
@@ -1086,6 +1199,32 @@
                 padding: 4rem 2rem;
             }
 
+            .carousel-section {
+                padding: 4rem 0;
+            }
+
+            .carousel-section > div {
+                padding: 0 2rem;
+            }
+
+            .carousel-wrapper {
+                height: 250px;
+            }
+
+            .carousel-item {
+                min-width: 250px;
+                height: 250px;
+            }
+
+            @keyframes carousel-scroll {
+                0% {
+                    transform: translateX(0);
+                }
+                100% {
+                    transform: translateX(calc(-250px * 6 - 2rem * 6));
+                }
+            }
+
             .about-grid {
                 grid-template-columns: 1fr;
             }
@@ -1216,6 +1355,88 @@
                 <div class="hero-image-placeholder">👋</div>
                 <div class="hero-greeting">Hi There! 👋</div>
                 <div class="hero-welcome">WELCOME!</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carousel Section -->
+    <section class="carousel-section">
+        <div style="max-width: 1400px; margin: 0 auto; padding: 0 4rem;">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <div class="section-label">Design Showcase</div>
+                <h2 class="section-title">My Recent Works</h2>
+            </div>
+            
+            <div class="carousel-wrapper">
+                <button class="carousel-nav-btn prev" id="carouselPrev">
+                    <span>‹</span>
+                </button>
+                
+                <div class="carousel-container" id="carouselContainer">
+                    <!-- Duplicate items at start for backward scroll -->
+                    <div class="carousel-item">
+                        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">🎨</div>
+                    </div>
+                    <div class="carousel-item">
+                        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">✨</div>
+                    </div>
+                    <div class="carousel-item">
+                        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">🎯</div>
+                    </div>
+                    <div class="carousel-item">
+                        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">🚀</div>
+                    </div>
+                    <div class="carousel-item">
+                        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">💡</div>
+                    </div>
+                    <div class="carousel-item">
+                        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">🎭</div>
+                    </div>
+                    
+                    <!-- Original items -->
+                    <div class="carousel-item">
+                        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">🎨</div>
+                    </div>
+                    <div class="carousel-item">
+                        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">✨</div>
+                    </div>
+                    <div class="carousel-item">
+                        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">🎯</div>
+                    </div>
+                    <div class="carousel-item">
+                        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">🚀</div>
+                    </div>
+                    <div class="carousel-item">
+                        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">💡</div>
+                    </div>
+                    <div class="carousel-item">
+                        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">🎭</div>
+                    </div>
+                    
+                    <!-- Duplicate items at end for forward scroll -->
+                    <div class="carousel-item">
+                        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">🎨</div>
+                    </div>
+                    <div class="carousel-item">
+                        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">✨</div>
+                    </div>
+                    <div class="carousel-item">
+                        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">🎯</div>
+                    </div>
+                    <div class="carousel-item">
+                        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">🚀</div>
+                    </div>
+                    <div class="carousel-item">
+                        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">💡</div>
+                    </div>
+                    <div class="carousel-item">
+                        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">🎭</div>
+                    </div>
+                </div>
+
+                <button class="carousel-nav-btn next" id="carouselNext">
+                    <span>›</span>
+                </button>
             </div>
         </div>
     </section>
@@ -1673,6 +1894,47 @@
                 document.getElementById('navMenu').classList.remove('active');
                 document.getElementById('menuToggle').classList.remove('active');
             });
+        });
+
+        // Carousel Auto-Scroll with True Seamless Infinite Loop
+        (function() {
+            const carouselContainer = document.getElementById('carouselContainer');
+            
+            if (!carouselContainer) {
+                console.error('Carousel container not found');
+                return;
+            }
+            
+            const itemWidth = 330;
+            const totalOriginalItems = 6;
+            const totalRange = itemWidth * totalOriginalItems;
+
+            carouselContainer.scrollLeft = 0;
+
+            function autoScroll() {
+                carouselContainer.scrollLeft += 0.4;
+                
+                const scroll = carouselContainer.scrollLeft;
+                const remainder = scroll % totalRange;
+                const cycle = Math.floor(scroll / totalRange);
+                
+                if (cycle > 1) {
+                    carouselContainer.scrollLeft = totalRange + remainder;
+                }
+                
+                requestAnimationFrame(autoScroll);
+            }
+
+            autoScroll();
+        })();
+
+        // Optional: Keyboard navigation
+        carouselContainer.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                carouselPrevBtn.click();
+            } else if (e.key === 'ArrowRight') {
+                carouselNextBtn.click();
+            }
         });
 
         // Typing Effect
