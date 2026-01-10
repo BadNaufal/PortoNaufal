@@ -321,6 +321,23 @@
             transform: scale(1.05) rotate(5deg);
         }
 
+        .hero-name {
+            font-size: 3rem;
+            margin-top: 2rem;
+            text-align: center;
+            min-height: 60px;
+        }
+
+        .name-typing {
+            color: var(--text-primary);
+            font-weight: 500;
+            letter-spacing: -0.5px;
+        }
+
+        .name-typing .name-bold {
+            font-weight: 700;
+        }
+
         .hero-greeting {
             font-size: 1.2rem;
             color: var(--text-secondary);
@@ -486,6 +503,13 @@
             font-size: 4rem;
             overflow: hidden;
             position: relative;
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
 
         .profile-image::after {
@@ -822,6 +846,10 @@
             border-color: var(--accent);
         }
 
+        .work-card.expanded {
+            grid-column: 1 / -1;
+        }
+
         .work-header {
             display: flex;
             justify-content: space-between;
@@ -829,6 +857,21 @@
             margin-bottom: 1.5rem;
             flex-wrap: wrap;
             gap: 1rem;
+            cursor: pointer;
+        }
+
+        .work-header::after {
+            content: '▼';
+            position: absolute;
+            right: 3rem;
+            top: 3rem;
+            font-size: 0.9rem;
+            color: var(--accent);
+            transition: transform 0.3s;
+        }
+
+        .work-card.expanded .work-header::after {
+            transform: rotate(180deg);
         }
 
         .work-header-left h3 {
@@ -848,6 +891,50 @@
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 1px;
+        }
+
+        .work-images-grid {
+            display: none;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .work-card.expanded .work-images-grid {
+            display: grid;
+        }
+
+        .work-image-item {
+            aspect-ratio: 1;
+            background: var(--bg-tertiary);
+            border-radius: 15px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            cursor: default;
+            transition: transform 0.3s;
+        }
+
+        .work-image-item:hover {
+            transform: scale(1.05);
+        }
+
+        .work-image-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .work-content {
+            display: none;
+        }
+
+        .work-card.expanded .work-content {
+            display: block;
         }
 
         .work-period {
@@ -1280,12 +1367,189 @@
         @keyframes spin {
             to { transform: rotate(360deg); }
         }
+
+        /* Loading Screen Styles */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 0.8s ease-out, visibility 0.8s ease-out;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .loading-content {
+            text-align: center;
+            animation: fadeInScale 0.6s ease-out;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .waving-hand {
+            font-size: 80px;
+            margin-bottom: 2rem;
+            display: inline-block;
+            animation: wave 1s ease-in-out infinite;
+            transform-origin: 70% 70%;
+        }
+
+        @keyframes wave {
+            0% {
+                transform: rotate(0deg);
+            }
+            10% {
+                transform: rotate(14deg);
+            }
+            20% {
+                transform: rotate(-8deg);
+            }
+            30% {
+                transform: rotate(14deg);
+            }
+            40% {
+                transform: rotate(-4deg);
+            }
+            50% {
+                transform: rotate(10deg);
+            }
+            60% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(0deg);
+            }
+        }
+
+        .loading-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+            animation: fadeInSlideUp 0.8s ease-out 0.1s both;
+        }
+
+        @keyframes fadeInSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .loading-subtitle {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            animation: fadeInSlideUp 0.8s ease-out 0.2s both;
+        }
+
+        .loading-bar-container {
+            width: 200px;
+            height: 4px;
+            background: var(--bg-tertiary);
+            border-radius: 10px;
+            overflow: hidden;
+            animation: fadeInSlideUp 0.8s ease-out 0.3s both;
+        }
+
+        .loading-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+            border-radius: 10px;
+            animation: loadingProgress 2s ease-in-out infinite;
+        }
+
+        @keyframes loadingProgress {
+            0% {
+                width: 0%;
+            }
+            50% {
+                width: 100%;
+            }
+            100% {
+                width: 0%;
+            }
+        }
+
+        .loading-dots {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            animation: fadeInSlideUp 0.8s ease-out 0.4s both;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: dotBounce 1.4s infinite;
+        }
+
+        .dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes dotBounce {
+            0%, 100% {
+                transform: translateY(0);
+                opacity: 0.5;
+            }
+            50% {
+                transform: translateY(-10px);
+                opacity: 1;
+            }
+        }
     </style>
 </head>
 <body>
-    <!-- Loading Screen -->
-    <div class="loading" id="loading">
-        <div class="loader"></div>
+    <!-- Loading Screen with Waving Hand -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="waving-hand">👋</div>
+            <h1 class="loading-text">Welcome Back!</h1>
+            <p class="loading-subtitle">Getting everything ready for you...</p>
+            <div class="loading-bar-container">
+                <div class="loading-bar"></div>
+            </div>
+            <div class="loading-dots">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+        </div>
     </div>
 
     <!-- Scroll Progress Bar -->
@@ -1352,9 +1616,10 @@
                 </div>
             </div>
             <div class="hero-image">
-                <div class="hero-image-placeholder">👋</div>
-                <div class="hero-greeting">Hi There! 👋</div>
-                <div class="hero-welcome">WELCOME!</div>
+                <img src="images/nflheadgreen.jpg" alt="Naufal Abidin" class="hero-image-placeholder" style="width: 300px; height: 300px; object-fit: cover; border-radius: 50%; margin-bottom: 2rem;">
+                <div class="hero-name">
+                    <span class="name-typing" id="nameTyping"></span>
+                </div>
             </div>
         </div>
     </section>
@@ -1445,7 +1710,7 @@
     <section class="about-section" id="about">
         <div class="about-grid">
             <div class="about-profile">
-                <div class="profile-image">👨‍💼</div>
+                <div class="profile-image"><img src="images/nflhead.jpg" alt="Naufal Abidin"></div>
                 <h2 class="profile-name">Naufal Abidin</h2>
                 <p class="profile-title">Senior Graphic Designer | Branding & Digital Creative</p>
                 <div class="profile-info">
@@ -1471,13 +1736,10 @@
             <div class="about-content">
                 <h2>About Me</h2>
                 <p>
-                    I have worked with SupermamaLab, Alatan, Mamafirst, Dachin (Freemir & Cooger), J&T Express, 
-                    and various freelance clients. Each project has strengthened my ability to translate brand 
-                    vision into compelling creative executions.
+                    I bring 5+ years of full-time industry experience, combining a creative eye with the analytical mindset of an Information Systems graduate. I specialize in scaling brand identities and e-commerce visuals from within the organization.
                 </p>
                 <p>
-                    As a designer, I believe that strong branding isn't just about visuals—it's about storytelling, 
-                    strategy, and consistency. My portfolio showcases not just designs, but solutions that drive brand success.
+                    From handling regional branding at J&T Express to leading the creative division at SupermamaLab, I have a track record of driving engagement and trust. My work goes beyond aesthetics—proven by my contribution to Freemir's Top Brand Award —focusing on long-term growth and consistent storytelling.
                 </p>
 
                 <div class="expertise-grid">
@@ -1532,18 +1794,28 @@
                     </div>
                     <div class="work-period">Dec 2024 – Mar 2025</div>
                 </div>
-                <p class="work-description">
-                    Crafting a Brand for Supermoms. Made SupermamaLab the go-to brand for Indonesian mothers. 
-                    My team and I crafted visuals that didn't just sell products but built trust. From engaging 
-                    social media campaigns to influencer collaborations, every pixel I designed had a purpose—connecting 
-                    the brand with its audience in the most authentic way.
-                </p>
-                <div class="work-tags">
-                    <span class="tag">Branding</span>
-                    <span class="tag">Video Editing</span>
-                    <span class="tag">E-Commerce</span>
-                    <span class="tag">Creative Strategy</span>
-                    <span class="tag">Social Media</span>
+                <div class="work-content">
+                    <p class="work-description">
+                        Crafting a Brand for Supermoms. Made SupermamaLab the go-to brand for Indonesian mothers. 
+                        My team and I crafted visuals that didn't just sell products but built trust. From engaging 
+                        social media campaigns to influencer collaborations, every pixel I designed had a purpose—connecting 
+                        the brand with its audience in the most authentic way.
+                    </p>
+                    <div class="work-tags">
+                        <span class="tag">Branding</span>
+                        <span class="tag">Video Editing</span>
+                        <span class="tag">E-Commerce</span>
+                        <span class="tag">Creative Strategy</span>
+                        <span class="tag">Social Media</span>
+                    </div>
+                </div>
+                <div class="work-images-grid">
+                    <div class="work-image-item">🎨</div>
+                    <div class="work-image-item">📱</div>
+                    <div class="work-image-item">🎯</div>
+                    <div class="work-image-item">✨</div>
+                    <div class="work-image-item">🚀</div>
+                    <div class="work-image-item">💡</div>
                 </div>
             </div>
 
@@ -1555,18 +1827,27 @@
                     </div>
                     <div class="work-period">May 2024 – Oct 2024</div>
                 </div>
-                <p class="work-description">
-                    Building Trust with Branding. At Alatan, I spearheaded a rebranding initiative, ensuring the 
-                    company's presence exuded confidence and innovation. My role extended beyond design—I worked 
-                    closely with leadership to establish the CEO's personal branding, elevating Alatan's thought 
-                    leadership in the digital space.
-                </p>
-                <div class="work-tags">
-                    <span class="tag">Branding</span>
-                    <span class="tag">Video Editing</span>
-                    <span class="tag">Website</span>
-                    <span class="tag">Creative Strategy</span>
-                    <span class="tag">Social Media</span>
+                <div class="work-content">
+                    <p class="work-description">
+                        Building Trust with Branding. At Alatan, I spearheaded a rebranding initiative, ensuring the 
+                        company's presence exuded confidence and innovation. My role extended beyond design—I worked 
+                        closely with leadership to establish the CEO's personal branding, elevating Alatan's thought 
+                        leadership in the digital space.
+                    </p>
+                    <div class="work-tags">
+                        <span class="tag">Branding</span>
+                        <span class="tag">Video Editing</span>
+                        <span class="tag">Website</span>
+                        <span class="tag">Creative Strategy</span>
+                        <span class="tag">Social Media</span>
+                    </div>
+                </div>
+                <div class="work-images-grid">
+                    <div class="work-image-item">🏢</div>
+                    <div class="work-image-item">📊</div>
+                    <div class="work-image-item">🎨</div>
+                    <div class="work-image-item">💼</div>
+                    <div class="work-image-item">✏️</div>
                 </div>
             </div>
 
@@ -1578,17 +1859,25 @@
                     </div>
                     <div class="work-period">Feb 2024 – May 2024</div>
                 </div>
-                <p class="work-description">
-                    Designing for Motherhood. If SupermamaLab was about building trust, Mamafirst was about creating 
-                    warmth. With a brand centered around pregnancy and parenting, I developed engaging educational 
-                    content—from short-form videos to social media storytelling.
-                </p>
-                <div class="work-tags">
-                    <span class="tag">Branding</span>
-                    <span class="tag">Video Editing</span>
-                    <span class="tag">E-Commerce</span>
-                    <span class="tag">Creative Strategy</span>
-                    <span class="tag">Social Media</span>
+                <div class="work-content">
+                    <p class="work-description">
+                        Designing for Motherhood. If SupermamaLab was about building trust, Mamafirst was about creating 
+                        warmth. With a brand centered around pregnancy and parenting, I developed engaging educational 
+                        content—from short-form videos to social media storytelling.
+                    </p>
+                    <div class="work-tags">
+                        <span class="tag">Branding</span>
+                        <span class="tag">Video Editing</span>
+                        <span class="tag">E-Commerce</span>
+                        <span class="tag">Creative Strategy</span>
+                        <span class="tag">Social Media</span>
+                    </div>
+                </div>
+                <div class="work-images-grid">
+                    <div class="work-image-item">👶</div>
+                    <div class="work-image-item">❤️</div>
+                    <div class="work-image-item">🎀</div>
+                    <div class="work-image-item">📸</div>
                 </div>
             </div>
 
@@ -1600,17 +1889,26 @@
                     </div>
                     <div class="work-period">Dec 2022 – Dec 2023</div>
                 </div>
-                <p class="work-description">
-                    Branding Meets E-commerce. Designing for two of Shopee's biggest brands (Freemir & Cooger), 
-                    I learned the power of visuals in online shopping. My creative direction contributed to Freemir's 
-                    Top Brand Double Date Award, proving that great design can drive real business results.
-                </p>
-                <div class="work-tags">
-                    <span class="tag">Branding</span>
-                    <span class="tag">Digital Imaging</span>
-                    <span class="tag">E-Commerce</span>
-                    <span class="tag">Creative Strategy</span>
-                    <span class="tag">Campaigns</span>
+                <div class="work-content">
+                    <p class="work-description">
+                        Branding Meets E-commerce. Designing for two of Shopee's biggest brands (Freemir & Cooger), 
+                        I learned the power of visuals in online shopping. My creative direction contributed to Freemir's 
+                        Top Brand Double Date Award, proving that great design can drive real business results.
+                    </p>
+                    <div class="work-tags">
+                        <span class="tag">Branding</span>
+                        <span class="tag">Digital Imaging</span>
+                        <span class="tag">E-Commerce</span>
+                        <span class="tag">Creative Strategy</span>
+                        <span class="tag">Campaigns</span>
+                    </div>
+                </div>
+                <div class="work-images-grid">
+                    <div class="work-image-item">🛍️</div>
+                    <div class="work-image-item">💎</div>
+                    <div class="work-image-item">🎁</div>
+                    <div class="work-image-item">✨</div>
+                    <div class="work-image-item">🏆</div>
                 </div>
             </div>
 
@@ -1622,17 +1920,26 @@
                     </div>
                     <div class="work-period">Aug 2021 – Nov 2021</div>
                 </div>
-                <p class="work-description">
-                    Delivering Strong Visuals. J&T Express moves fast, and so did my designs. Tasked with handling 
-                    regional branding & marketing, I created visuals that kept up with the fast-paced world of logistics. 
-                    From seasonal campaigns to J&T Cargo's digital presence.
-                </p>
-                <div class="work-tags">
-                    <span class="tag">Branding</span>
-                    <span class="tag">Video Editing</span>
-                    <span class="tag">Campaigns</span>
-                    <span class="tag">Creative Strategy</span>
-                    <span class="tag">Social Media</span>
+                <div class="work-content">
+                    <p class="work-description">
+                        Delivering Strong Visuals. J&T Express moves fast, and so did my designs. Tasked with handling 
+                        regional branding & marketing, I created visuals that kept up with the fast-paced world of logistics. 
+                        From seasonal campaigns to J&T Cargo's digital presence.
+                    </p>
+                    <div class="work-tags">
+                        <span class="tag">Branding</span>
+                        <span class="tag">Video Editing</span>
+                        <span class="tag">Campaigns</span>
+                        <span class="tag">Creative Strategy</span>
+                        <span class="tag">Social Media</span>
+                    </div>
+                </div>
+                <div class="work-images-grid">
+                    <div class="work-image-item">📦</div>
+                    <div class="work-image-item">🚚</div>
+                    <div class="work-image-item">🌍</div>
+                    <div class="work-image-item">⚡</div>
+                    <div class="work-image-item">📱</div>
                 </div>
             </div>
 
@@ -1644,15 +1951,23 @@
                     </div>
                     <div class="work-period">2021 – Present</div>
                 </div>
-                <p class="work-description">
-                    Providing freelance design services to clients worldwide through Fiverr platform, specializing in 
-                    social media graphics, branding, and digital marketing materials.
-                </p>
-                <div class="work-tags">
-                    <span class="tag">Freelance</span>
-                    <span class="tag">Social Media</span>
-                    <span class="tag">Graphic Design</span>
-                    <span class="tag">Branding</span>
+                <div class="work-content">
+                    <p class="work-description">
+                        Providing freelance design services to clients worldwide through Fiverr platform, specializing in 
+                        social media graphics, branding, and digital marketing materials.
+                    </p>
+                    <div class="work-tags">
+                        <span class="tag">Freelance</span>
+                        <span class="tag">Social Media</span>
+                        <span class="tag">Graphic Design</span>
+                        <span class="tag">Branding</span>
+                    </div>
+                </div>
+                <div class="work-images-grid">
+                    <div class="work-image-item">💼</div>
+                    <div class="work-image-item">🎨</div>
+                    <div class="work-image-item">✍️</div>
+                    <div class="work-image-item">🌟</div>
                 </div>
             </div>
         </div>
@@ -1795,10 +2110,14 @@
 
     <script>
         // Page Loading
+        // Loading Screen Handler
         window.addEventListener('load', () => {
             setTimeout(() => {
-                document.getElementById('loading').classList.add('hide');
-            }, 500);
+                const loadingScreen = document.getElementById('loadingScreen');
+                if (loadingScreen) {
+                    loadingScreen.classList.add('hidden');
+                }
+            }, 2500); // Display loading screen for 2.5 seconds
         });
 
         // Custom Cursor
@@ -1968,6 +2287,49 @@
 
         setTimeout(type, 1000);
 
+        // Name Typing Effect
+        const nameTypingElement = document.getElementById('nameTyping');
+        let nameCharIndex = 0;
+        let isNameDeleting = false;
+        const fullName = 'Abidin Naufal';
+        
+        function typeNameEffect() {
+            let current = '';
+            
+            if (isNameDeleting) {
+                current = fullName.substring(0, nameCharIndex - 1);
+                nameCharIndex--;
+            } else {
+                current = fullName.substring(0, nameCharIndex + 1);
+                nameCharIndex++;
+            }
+            
+            // Build HTML with bold for "Naufal"
+            let html = '';
+            if (nameCharIndex <= 6) {
+                // Only "Abidin" part
+                html = current;
+            } else {
+                // "Abidin " (normal) + part of "Naufal" (bold)
+                html = 'Abidin <span class="name-bold">' + current.substring(6) + '</span>';
+            }
+            
+            nameTypingElement.innerHTML = html;
+            
+            // Check if we've completed typing or need to delete
+            if (!isNameDeleting && nameCharIndex === fullName.length) {
+                setTimeout(() => isNameDeleting = true, 2000);
+            } else if (isNameDeleting && nameCharIndex === 0) {
+                isNameDeleting = false;
+            }
+            
+            const speed = isNameDeleting ? 50 : 100;
+            setTimeout(typeNameEffect, speed);
+        }
+
+        // Start name typing after a delay
+        setTimeout(typeNameEffect, 500);
+
         // Counter Animation
         function animateCounter(element) {
             const target = parseInt(element.getAttribute('data-target'));
@@ -2034,6 +2396,26 @@
         document.querySelectorAll('.software-grid').forEach(el => observer.observe(el));
         document.querySelectorAll('.project-card').forEach(el => observer.observe(el));
 
+        // Work Card Expand/Collapse
+        const workCardElements = document.querySelectorAll('.work-card');
+        
+        workCardElements.forEach(card => {
+            const header = card.querySelector('.work-header');
+            header.addEventListener('click', (e) => {
+                e.stopPropagation();
+                
+                // Close all other cards
+                workCardElements.forEach(otherCard => {
+                    if (otherCard !== card) {
+                        otherCard.classList.remove('expanded');
+                    }
+                });
+                
+                // Toggle current card
+                card.classList.toggle('expanded');
+            });
+        });
+
         // Work Filter
         const filterBtns = document.querySelectorAll('.filter-btn');
         const workCards = document.querySelectorAll('.work-card');
@@ -2047,6 +2429,9 @@
                 const filter = btn.getAttribute('data-filter');
 
                 workCards.forEach(card => {
+                    // Close expanded cards when filtering
+                    card.classList.remove('expanded');
+                    
                     if (filter === 'all' || card.getAttribute('data-category').includes(filter)) {
                         card.style.display = 'block';
                         setTimeout(() => {
